@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === BRAND (BO default — Blue) === */
+    --brand-primary: 212 79% 45%;
+    /* #1269d1 */
+    --brand-secondary: 212 75% 29%;
+    /* #124680 — darker blue for hovers */
+    --brand-highlight: 214 100% 97%;
+    /* #eff6ff — blue-50 */
+    --brand-text-on: 0 0% 100%;
+    /* white text on brand bg */
+
+    /* === SIDEBAR (uses brand-secondary as bg) === */
+    --sidebar-background: 212 75% 29%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-accent: 212 75% 36%;
+    --sidebar-border: 212 75% 24%;
+
+    /* === SEMANTIC STATUS (invariant — never change with theme) === */
+    /* Success */
+    --status-success: 142 72% 37%;
+    --status-success-bg: 138 76% 97%;
+    /* #f0fdf4 */
+    --status-success-text: 142 76% 25%;
+    /* #15803d */
+    --status-success-border: 141 79% 85%;
+    /* #bbf7d0 */
+
+    /* Warning */
+    --status-warning: 21 90% 48%;
+    --status-warning-bg: 34 100% 97%;
+    /* #fff7ed */
+    --status-warning-text: 21 90% 38%;
+    /* #c2410c */
+    --status-warning-border: 30 100% 83%;
+    /* #fed7aa */
+
+    /* Error */
+    --status-error: 0 72% 51%;
+    --status-error-bg: 0 86% 97%;
+    /* #fef2f2 */
+    --status-error-text: 0 72% 39%;
+    /* #b91c1c */
+    --status-error-border: 0 93% 94%;
+    /* #fecaca */
+
+    /* Info */
+    --status-info: 217 91% 60%;
+    --status-info-bg: 214 100% 97%;
+    /* #eff6ff */
+    --status-info-text: 224 76% 48%;
+    /* #1d4ed8 */
+    --status-info-border: 213 97% 87%;
+    /* #bfdbfe */
+
+    /* Neutral */
+    --status-neutral: 215 16% 47%;
+    --status-neutral-bg: 210 17% 98%;
+    /* #f9fafb */
+    --status-neutral-text: 220 9% 27%;
+    /* #374151 */
+    --status-neutral-border: 220 13% 91%;
+    /* #e5e7eb */
+
+    /* === BACKGROUNDS === */
+    --background: 0 0% 100%;
+    --background-alt: 210 17% 98%;
+    /* #f9fafb */
+    --background-surface: 0 0% 100%;
+    --foreground: 215 25% 27%;
+    /* slate-700 approx */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* === TEXT HIERARCHY === */
+    --text-primary: 215 28% 17%;
+    /* #111827 */
+    --text-secondary: 220 9% 46%;
+    /* #6b7280 */
+    --text-tertiary: 220 9% 61%;
+    /* #9ca3af */
+
+    /* === COMPONENT BASE (shadcn compat) === */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 212 79% 45%;
+    --radius: 0.5rem;
+
+    /* === DOMAIN STATE: SINIESTROS === */
+    --siniestro-pendiente-bg: 34 100% 97%;
+    --siniestro-pendiente-text: 21 90% 38%;
+    --siniestro-pendiente-border: 30 100% 83%;
+
+    --siniestro-abierto-bg: 214 100% 97%;
+    --siniestro-abierto-text: 224 76% 48%;
+    --siniestro-abierto-border: 213 97% 87%;
+
+    --siniestro-finalizado-bg: 138 76% 97%;
+    --siniestro-finalizado-text: 142 76% 25%;
+    --siniestro-finalizado-border: 141 79% 85%;
+
+    --siniestro-cancelado-bg: 210 17% 98%;
+    --siniestro-cancelado-text: 220 9% 27%;
+    --siniestro-cancelado-border: 220 13% 91%;
+
+    /* === DOMAIN STATE: VISITAS === */
+    --visita-pendiente-bg: 34 100% 97%;
+    --visita-pendiente-text: 21 90% 38%;
+    --visita-pendiente-border: 30 100% 83%;
+
+    --visita-proceso-bg: 214 100% 97%;
+    --visita-proceso-text: 224 76% 48%;
+    --visita-proceso-border: 213 97% 87%;
+
+    --visita-realizada-bg: 138 76% 97%;
+    --visita-realizada-text: 142 76% 25%;
+    --visita-realizada-border: 141 79% 85%;
+
+    --visita-revision-bg: 48 100% 96%;
+    /* #fef3c7 */
+    --visita-revision-text: 26 90% 37%;
+    /* #92400e */
+    --visita-revision-border: 46 97% 77%;
+    /* #fde68a */
+
+    --visita-cancelada-bg: 0 86% 97%;
+    --visita-cancelada-text: 0 72% 39%;
+    --visita-cancelada-border: 0 93% 94%;
+
+    /* === DOMAIN STATE: SRT === */
+    --srt-pendiente-bg: 210 17% 98%;
+    --srt-pendiente-text: 220 9% 46%;
+    --srt-pendiente-border: 220 13% 91%;
+
+    --srt-cargado-bg: 214 100% 97%;
+    --srt-cargado-text: 224 76% 48%;
+    --srt-cargado-border: 213 97% 87%;
+
+    --srt-exportado-bg: 138 76% 97%;
+    --srt-exportado-text: 142 76% 25%;
+    --srt-exportado-border: 141 79% 85%;
+  }
+
+  /* === SIMP THEME OVERRIDE (Green) === */
+  [data-theme='simp'] {
+    --brand-primary: 86 83% 27%;
+    /* #49800b */
+    --brand-secondary: 119 100% 12%;
+    /* #013b00 */
+    --brand-highlight: 138 76% 97%;
+    /* #f0fdf4 — green-50 */
+    --sidebar-background: 119 100% 12%;
+    --sidebar-accent: 86 83% 20%;
+    --sidebar-border: 119 100% 8%;
+    --ring: 86 83% 27%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-sans antialiased;
+  }
+}
