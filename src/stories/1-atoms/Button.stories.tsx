@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Button } from '@/components/ui/button';
 import { Plus, Trash2, Download } from 'lucide-react';
 
@@ -8,7 +9,7 @@ const meta: Meta<typeof Button> = {
   parameters: {
     layout: 'centered',
   },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'ai-generated'],
   argTypes: {
     variant: {
       control: 'select',
@@ -32,6 +33,20 @@ export const Default: Story = {
     children: 'Botón primario',
     variant: 'default',
     size: 'md',
+  },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: /botón primario/i });
+    await expect(button).toBeVisible();
+    await expect(button).not.toBeDisabled();
+  },
+};
+
+// Proves Tailwind CSS variables are loaded: bg-brand-primary resolves to rgb(26,32,35)
+export const CssCheck: Story = {
+  args: { children: 'CSS Check', variant: 'default' },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: /css check/i });
+    await expect(getComputedStyle(button).backgroundColor).toBe('rgb(26, 32, 35)');
   },
 };
 

@@ -4,21 +4,22 @@
 
 @layer base {
   :root {
-    /* === BRAND (BO default — Blue) === */
-    --brand-primary: 212 79% 45%;
-    /* #1269d1 */
-    --brand-secondary: 212 75% 29%;
-    /* #124680 — darker blue for hovers */
+    /* === BRAND (BO default) === */
+    --brand-primary: 200 15% 12%;
+    /* rgb(26,32,35) */
+    --brand-secondary: 180 100% 38%;
+    /* rgb(0,196,196) — teal */
     --brand-highlight: 214 100% 97%;
     /* #eff6ff — blue-50 */
     --brand-text-on: 0 0% 100%;
     /* white text on brand bg */
 
-    /* === SIDEBAR (uses brand-secondary as bg) === */
-    --sidebar-background: 212 75% 29%;
+    /* === SIDEBAR === */
+    --sidebar-background: 200 15% 12%;
+    /* same as brand-primary rgb(26,32,35) */
     --sidebar-foreground: 0 0% 100%;
-    --sidebar-accent: 212 75% 36%;
-    --sidebar-border: 212 75% 24%;
+    --sidebar-accent: 200 15% 20%;
+    --sidebar-border: 200 15% 8%;
 
     /* === SEMANTIC STATUS (invariant — never change with theme) === */
     /* Success */
@@ -87,7 +88,7 @@
     /* === COMPONENT BASE (shadcn compat) === */
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 212 79% 45%;
+    --ring: 200 15% 12%;
     --radius: 0.5rem;
 
     /* === DOMAIN STATE: SINIESTROS === */

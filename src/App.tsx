@@ -24,17 +24,17 @@ export default function App() {
         actions={
           <button
             onClick={() => setTheme((t) => (t === 'bo' ? 'simp' : 'bo'))}
-            className="text-xs text-white/70 hover:text-white border border-white/20 px-3 py-1 rounded-md"
+            className="text-xs text-text-secondary hover:text-text-primary border border-border px-3 py-1 rounded-md"
           >
             Tema: {theme.toUpperCase()}
           </button>
         }
         userMenu={
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
-              <User size={14} className="text-white" />
+            <div className="w-7 h-7 rounded-full bg-muted flex items-center justify-center">
+              <User size={14} className="text-text-secondary" />
             </div>
-            <span className="text-xs font-medium text-white">Dev</span>
+            <span className="text-xs font-medium text-text-primary">Dev</span>
           </div>
         }
       />

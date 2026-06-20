@@ -1,8 +1,13 @@
 import type { Preview } from '@storybook/react-vite';
 import '../src/index.css';
 import React from 'react';
+import { initialize, mswLoader } from 'msw-storybook-addon';
+import { mswHandlers } from './msw-handlers';
+
+initialize({ onUnhandledRequest: 'bypass' });
 
 const preview: Preview = {
+  loaders: [mswLoader],
   globalTypes: {
     theme: {
       name: 'Tema',
@@ -32,6 +37,7 @@ const preview: Preview = {
     },
   ],
   parameters: {
+    msw: { handlers: mswHandlers },
     layout: 'centered',
     controls: {
       matchers: {

@@ -6,13 +6,13 @@ import {
   flexRender,
   type ColumnDef as TanstackColumnDef,
   type SortingState,
+  type RowSelectionState,
 } from '@tanstack/react-table';
 import { ArrowUpDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/molecules/EmptyState';
 
-// Re-export ColumnDef for consumers
 export type { ColumnDef } from '@tanstack/react-table';
 
 export interface DataTableProps<TData> {
@@ -23,7 +23,12 @@ export interface DataTableProps<TData> {
   emptyMessage?: string;
   pageSize?: number;
   footerExtra?: React.ReactNode;
+  selectable?: boolean;
+  onSelectionChange?: (selectedRows: TData[]) => void;
+  selectionKey?: string | number;
 }
+
+const checkboxStyle = { accentColor: 'hsl(var(--brand-primary))' };
 
 function DataTable<TData>({
   columns,
@@ -33,27 +38,73 @@ function DataTable<TData>({
   emptyMessage = 'No hay datos para mostrar',
   pageSize: defaultPageSize = 10,
   footerExtra,
+  selectable = false,
+  onSelectionChange,
+  selectionKey,
 }: DataTableProps<TData>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [pagination, setPagination] = React.useState({
     pageIndex: 0,
     pageSize: defaultPageSize,
   });
+  const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
+
+  const selectionColumn: TanstackColumnDef<TData, unknown> = {
+    id: 'select',
+    enableSorting: false,
+    header: ({ table }) => (
+      <input
+        type="checkbox"
+        style={checkboxStyle}
+        className="cursor-pointer w-4 h-4"
+        checked={table.getIsAllPageRowsSelected()}
+        ref={(el) => {
+          if (el) el.indeterminate = table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected();
+        }}
+        onChange={table.getToggleAllPageRowsSelectedHandler()}
+        onClick={(e) => e.stopPropagation()}
+      />
+    ),
+    cell: ({ row }) => (
+      <input
+        type="checkbox"
+        style={checkboxStyle}
+        className="cursor-pointer w-4 h-4"
+        checked={row.getIsSelected()}
+        onChange={row.getToggleSelectedHandler()}
+        onClick={(e) => e.stopPropagation()}
+      />
+    ),
+  };
+
+  const resolvedColumns = selectable ? [selectionColumn, ...columns] : columns;
 
   const table = useReactTable({
     data,
-    columns,
+    columns: resolvedColumns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     onSortingChange: setSorting,
     onPaginationChange: setPagination,
+    onRowSelectionChange: setRowSelection,
+    enableRowSelection: selectable,
     manualPagination: false,
     pageCount: Math.ceil(data.length / pagination.pageSize),
-    state: {
-      sorting,
-      pagination,
-    },
+    state: { sorting, pagination, rowSelection },
   });
+
+  React.useEffect(() => {
+    setRowSelection({});
+  }, [selectionKey]);
+
+  React.useEffect(() => {
+    if (!onSelectionChange) return;
+    const selected = Object.keys(rowSelection)
+      .filter((key) => rowSelection[key])
+      .map((key) => data[Number(key)])
+      .filter((item): item is TData => item !== undefined);
+    onSelectionChange(selected);
+  }, [rowSelection, data, onSelectionChange]);
 
   const rows = table.getRowModel().rows;
   const totalRows = data.length;
@@ -67,8 +118,8 @@ function DataTable<TData>({
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-brand-primary text-brand-text-on">
-                {columns.map((_, i) => (
+              <tr className="bg-brand-secondary text-brand-text-on">
+                {resolvedColumns.map((_, i) => (
                   <th key={i} className="px-4 py-3">
                     <Skeleton className="h-4 w-24 bg-white/20" />
                   </th>
@@ -78,7 +129,7 @@ function DataTable<TData>({
             <tbody>
               {Array.from({ length: 5 }).map((_, i) => (
                 <tr key={i} className="border-b border-border">
-                  {columns.map((_, j) => (
+                  {resolvedColumns.map((_, j) => (
                     <td key={j} className="px-4 py-3">
                       <Skeleton className="h-4 w-full" />
                     </td>
@@ -100,7 +151,7 @@ function DataTable<TData>({
             {table.getHeaderGroups().map((headerGroup) => (
               <tr
                 key={headerGroup.id}
-                className="bg-brand-primary text-brand-text-on border-b border-brand-primary"
+                className="bg-brand-secondary text-brand-text-on border-b border-brand-secondary"
               >
                 {headerGroup.headers.map((header) => (
                   <th
@@ -112,10 +163,7 @@ function DataTable<TData>({
                     onClick={header.column.getToggleSortingHandler()}
                   >
                     <div className="flex items-center gap-1">
-                      {flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )}
+                      {flexRender(header.column.columnDef.header, header.getContext())}
                       {header.column.getCanSort() && (
                         <ArrowUpDown
                           size={12}
@@ -140,12 +188,17 @@ function DataTable<TData>({
                   key={row.id}
                   className={cn(
                     'border-b border-border hover:bg-background-alt transition-colors',
-                    onRowClick && 'cursor-pointer'
+                    onRowClick && 'cursor-pointer',
+                    row.getIsSelected() && 'bg-brand-highlight'
                   )}
                   onClick={() => onRowClick?.(row.original)}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className="px-4 py-3 text-sm text-text-primary">
+                    <td
+                      key={cell.id}
+                      className="px-4 py-3 text-sm text-text-primary"
+                      onClick={cell.column.id === 'select' ? (e) => e.stopPropagation() : undefined}
+                    >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
                   ))}
@@ -153,7 +206,7 @@ function DataTable<TData>({
               ))
             ) : (
               <tr>
-                <td colSpan={columns.length}>
+                <td colSpan={resolvedColumns.length}>
                   <EmptyState title={emptyMessage} />
                 </td>
               </tr>
@@ -162,7 +215,6 @@ function DataTable<TData>({
         </table>
       </div>
 
-      {/* Footer */}
       <div className="px-4 py-3 border-t border-border bg-background-alt flex items-center justify-between">
         <div>{footerExtra}</div>
         <div className="flex items-center gap-4 text-xs text-text-secondary">

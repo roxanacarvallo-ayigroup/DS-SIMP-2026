@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { StatusBadge, type BadgeStatus } from '@/components/molecules/StatusBadge';
-import { CheckCircle, XCircle, AlertTriangle, Info } from 'lucide-react';
+import { CheckCircle, XCircle, AlertTriangle, Info as InfoIcon } from 'lucide-react';
 
 const meta: Meta<typeof StatusBadge> = {
   title: '2-molecules/StatusBadge',
@@ -36,7 +36,8 @@ export const Warning: Story = {
   args: { variant: 'warning', children: 'Pendiente', size: 'md' },
 };
 
-export const Info: Story = {
+export const InfoBadge: Story = {
+  name: 'Info',
   args: { variant: 'info', children: 'Abierto', size: 'md' },
 };
 
@@ -81,7 +82,7 @@ export const WithIcons: Story = {
       <StatusBadge variant="warning" icon={<AlertTriangle size={14} />}>
         Pendiente
       </StatusBadge>
-      <StatusBadge variant="info" icon={<Info size={14} />}>
+      <StatusBadge variant="info" icon={<InfoIcon size={14} />}>
         Abierto
       </StatusBadge>
     </div>

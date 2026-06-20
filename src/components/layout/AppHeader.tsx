@@ -13,7 +13,7 @@ function AppHeader({ logo, title, actions, userMenu, className }: AppHeaderProps
   return (
     <header
       className={cn(
-        'h-16 bg-brand-primary text-brand-text-on shadow-sm flex items-center justify-between px-6 sticky top-0 z-40',
+        'h-16 bg-background text-text-primary shadow-sm flex items-center justify-between px-6 sticky top-0 z-40',
         className
       )}
     >
@@ -29,7 +29,7 @@ function AppHeader({ logo, title, actions, userMenu, className }: AppHeaderProps
       <div className="flex items-center gap-3">
         {actions && <div className="flex items-center gap-2">{actions}</div>}
         {userMenu && (
-          <div className="flex items-center gap-2 pl-3 border-l border-white/20">
+          <div className="flex items-center gap-2 pl-3 border-l border-border">
             {userMenu}
           </div>
         )}
